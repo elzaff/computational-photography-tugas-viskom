@@ -1,4 +1,4 @@
-# Deklarasi penggunaan AI
+# AI Usage Declaration
 
 > Status: belum diisi. Dilengkapi di akhir pengerjaan, sebelum dikumpulkan.
 

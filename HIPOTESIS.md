@@ -1,17 +1,16 @@
 # Hipotesis
 
-> Status: belum diisi. Tulis dan commit berkas ini sebelum menjalankan `run_all.py` pada foto asli.
+> Status: belum diisi. Hapus baris ini setelah semua `[isi]` di bagian 1 sampai 5 terisi. Notebook menolak menjalankan eksperimen selama baris ini masih ada.
 
 - Nama: Fazle Mawla Wahyuhanda
 - NRP: 5054241020
 - Tanggal ditulis: `[isi]`
-- Commit: `[isi hash setelah commit]`
 
 ## 1. Metode yang unggul
 
-Urutan dugaan dari yang terbaik untuk tiap rasio mask, dilihat dari LPIPS di wilayah mask.
+Urutan dugaan untuk tiap mask ratio, dilihat dari LPIPS di masked region.
 
-| Rasio mask | Terbaik | Kedua | Terburuk | Alasan |
+| Mask ratio | Terbaik | Kedua | Terburuk | Alasan |
 | --- | --- | --- | --- | --- |
 | 10% | `[isi]` | `[isi]` | `[isi]` | `[isi]` |
 | 25% | `[isi]` | `[isi]` | `[isi]` | `[isi]` |
@@ -19,31 +18,31 @@ Urutan dugaan dari yang terbaik untuk tiap rasio mask, dilihat dari LPIPS di wil
 
 ## 2. Kapan urutannya berubah
 
-| Kategori foto | Metode yang diduga unggul | Alasan dari cara kerja metode |
+| Category | Metode yang diduga unggul | Alasan dari cara kerja metode |
 | --- | --- | --- |
-| tekstur | `[isi]` | `[isi]` |
-| struktur | `[isi]` | `[isi]` |
-| polos | `[isi]` | `[isi]` |
-| campuran | `[isi]` | `[isi]` |
+| texture | `[isi]` | `[isi]` |
+| structure | `[isi]` | `[isi]` |
+| smooth | `[isi]` | `[isi]` |
+| mixed | `[isi]` | `[isi]` |
 
-## 3. Metrik yang bertentangan
+## 3. Metrics yang bertentangan
 
-Apakah metode dengan PSNR tertinggi juga akan menang di LPIPS dan survei? `[isi dugaan dan alasannya]`
+Apakah metode dengan PSNR tertinggi juga akan menang di LPIPS dan survey? `[isi dugaan dan alasannya]`
 
 ## 4. Ablation
 
 | Parameter | Nilai | Dugaan bentuk kurva | Alasan |
 | --- | --- | --- | --- |
-| Ukuran patch SSD | 5, 9, 15, 21 | `[isi]` | `[isi]` |
-| Radius Telea | 1, 5, 15, 30 | `[isi]` | `[isi]` |
+| `patch_size` | 5, 9, 15, 21 | `[isi]` | `[isi]` |
+| `telea_radius` | 1, 5, 15, 30 | `[isi]` | `[isi]` |
 
-## 5. Kasus yang diduga gagal
+## 5. Failure case yang diduga muncul
 
-1. `[foto, metode, dan bentuk kegagalannya]`
+1. `[isi: foto, metode, dan bentuk kegagalannya]`
 2. `[isi]`
 3. `[isi]`
 
-## Pencocokan dengan hasil
+## Hipotesis vs hasil
 
 Diisi setelah eksperimen. Bagian 1 sampai 5 tidak diubah lagi setelah di-commit.
 

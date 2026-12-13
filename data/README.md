@@ -1,54 +1,52 @@
-# Data foto
+# Dataset
 
 ## Yang dipotret
 
 Tiap lokasi dipotret dua kali:
 
 1. Foto bersih untuk eksperimen, misalnya `01_rumput.jpg`.
-2. Frame pendamping di lokasi yang sama, berisi kertas bertuliskan NRP `5054241020` dan tanggal hari itu, misalnya `01_rumput_nrp.jpg`.
+2. Frame NRP di lokasi yang sama, berisi kertas bertuliskan `5054241020` dan tanggal hari itu, misalnya `01_rumput_nrp.jpg`.
 
-Semua berkas masuk ke `data/raw/`. Salin lewat kabel USB atau unggah file asli ke Drive. WhatsApp menghapus EXIF.
+Semua file masuk ke `data/raw/`. Salin lewat kabel USB atau upload file asli ke Drive. WhatsApp menghapus EXIF.
 
-Foto tidak perlu dirusak atau diedit. `run_all.py` membuat mask persegi 10%, 25%, dan 40% dari foto yang utuh, dan foto asli menjadi acuan metrik.
+Foto tidak perlu dirusak atau diedit. Notebook membuat square mask 10%, 25%, dan 40% dari foto yang utuh, dan foto asli menjadi ground truth.
 
-| Nama berkas | Kategori | Yang diuji |
+| File name | Category | Yang diuji |
 | --- | --- | --- |
-| `01_rumput` | tekstur | tekstur acak |
-| `02_bata` | tekstur | pola berulang |
-| `03_kain` | tekstur | motif rumit |
-| `04_gedung` | struktur | deretan jendela terpotong mask |
-| `05_tangga` | struktur | garis berulang |
-| `06_koridor` | struktur | garis perspektif |
-| `07_langit_atap` | polos | area mulus dan satu tepi tegas |
-| `08_dinding_pintu` | polos | area mulus dan tepi lurus |
-| `09_meja` | campuran | banyak objek |
-| `10_papan_tulisan` | campuran | tulisan |
+| `01_rumput` | texture | random texture |
+| `02_bata` | texture | repeating pattern |
+| `03_kain` | texture | motif rumit |
+| `04_gedung` | structure | deretan jendela terpotong mask |
+| `05_tangga` | structure | garis berulang |
+| `06_koridor` | structure | garis perspective |
+| `07_langit_atap` | smooth | area polos dan satu edge tegas |
+| `08_dinding_pintu` | smooth | area polos dan edge lurus |
+| `09_meja` | mixed | banyak objek |
+| `10_papan_tulisan` | mixed | teks |
 
-Daftar ini boleh diganti. Dua syarat dari soal: minimal 2 foto `tekstur` dan minimal 1 foto `struktur`.
+Daftar ini boleh diganti. Dua syarat dari soal: minimal 2 foto `texture` dan minimal 1 foto `structure`.
 
-## Mengisi `foto.csv`
+## Mengisi `photos.csv`
 
-`pusat_x` dan `pusat_y` mengatur titik pusat mask, dengan nilai 0 (kiri atau atas) sampai 1 (kanan atau bawah). Geser titik ini bila objek penting tidak berada di tengah. Tentukan posisinya sebelum melihat hasil karena memilih posisi setelah melihat hasil membuat perbandingan tidak adil.
+`center_x` dan `center_y` mengatur mask center, dari 0 (kiri atau atas) sampai 1 (kanan atau bawah). Geser titik ini bila objek penting tidak berada di tengah. Tentukan posisinya sebelum melihat hasil. Posisi yang dipilih setelah melihat hasil membuat perbandingan tidak adil.
 
-## Memeriksa kelengkapan
+## Pemeriksaan
 
-```
-python scripts/cek_data.py
-```
+Bagian C1 di notebook memeriksa jumlah foto, pasangan frame NRP, EXIF, dan category, lalu menulis `data/exif.csv`. Eksperimen berhenti bila ada syarat yang belum terpenuhi.
 
-Skrip memeriksa jumlah foto, pasangan frame NRP, EXIF, dan kategori, lalu menulis `data/exif.csv`. Skrip juga memberi peringatan bila foto menyimpan koordinat GPS. Matikan tag lokasi di kamera sebelum memotret di kos karena repositori ini bisa dibaca orang lain.
+Matikan location tag di kamera sebelum memotret di kos. Koordinat GPS di EXIF bisa dibaca siapa pun setelah repository menjadi public.
 
-## Data eksternal
+## External data
 
-Gambar dari internet, dataset, atau AI hanya boleh menjadi pembanding dan namanya wajib diawali `ext_`. `run_all.py` melewati berkas tersebut.
+Image dari internet, dataset publik, atau AI hanya boleh menjadi pembanding dan namanya wajib diawali `ext_`. Notebook melewati file tersebut.
 
-## Survei responden
+## Survey responden
 
-`run_all.py` membuat satu lembar per foto di `results/survei/`. Hasil tiap metode diberi huruf A, B, dan C dengan urutan acak yang tetap. Tunjukkan lembar itu kepada minimal 5 responden, minta mereka memilih hasil yang paling realistis, lalu catat di `data/survei/suara.csv`:
+Notebook membuat satu sheet per foto di `results/survey/`. Output tiap metode diberi label A, B, dan C dalam urutan acak. Minta minimal 5 responden memilih output yang paling realistis, lalu catat di `data/survey/votes.csv`:
 
 ```
-responden,foto,pilihan
+respondent,photo,choice
 R1,01_rumput,B
 ```
 
-Pakai kode responden, bukan nama asli. Jalankan `run_all.py` sekali lagi untuk membuat `results/survei/rekap.csv`. Jangan perlihatkan `kunci.json` kepada responden.
+Pakai kode responden, bukan nama asli. Jangan perlihatkan `key.json` kepada responden.

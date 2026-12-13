@@ -1,18 +1,17 @@
-# Bobot model pretrained tidak di-commit, unduh lewat scripts/unduh_bobot.py
+# Pretrained weights tidak di-commit, diunduh otomatis oleh notebook
 weights/*
 !weights/.gitkeep
 *.pt
 *.pth
 
-# Citra keluaran satuan bisa dibuat ulang dengan run_all.py
-results/keluaran/
+# Output satuan bisa dibuat ulang dengan run_all.py
+results/outputs/
 results/demo/
 
+.ipynb_checkpoints/
 __pycache__/
-*.pyc
-.pytest_cache/
+.ruff_cache/
 .venv/
 .vscode/
 Thumbs.db
 desktop.ini
-.ruff_cache/
