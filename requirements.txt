@@ -1,0 +1,10 @@
+lpips==0.1.4
+matplotlib>=3.9
+numpy>=2.0
+opencv-python>=4.10
+pandas>=2.2
+pillow>=11.0
+pytest>=8.0
+scikit-image>=0.25
+torch>=2.5
+torchvision>=0.20
