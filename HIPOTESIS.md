@@ -12,7 +12,7 @@ Urutan dugaan untuk tiap mask ratio, dilihat dari LPIPS di masked region.
 | --- | --- | --- | --- | --- |
 | 10% | LaMa | Patch SSD | Telea | Pada ukuran maksimal 512x384, square mask 10% sudah selebar sekitar 140 px. LaMa menjaga garis dan tekstur tetap wajar berkat receptive field global. Patch SSD menyalin pixel asli dari known region yang masih menyisakan 90% kandidat patch sehingga teksturnya tajam meski sesekali bergeser di tepi objek. Telea memburamkan bagian tengah karena hanya memakai weighted average di sekitar boundary. |
 | 25% | LaMa | Patch SSD | Telea | Lebar hole naik menjadi sekitar 220 px. LaMa masih membaca konteks dari 75% area sisa lewat Fast Fourier Convolution, sedangkan Patch SSD mulai menumpuk salah pilih ke tengah akibat pengisian onion-peel dari tepi (error propagation). Sapuan buram Telea makin meluas. |
-| 40% | LaMa | Patch SSD | Telea | Saat 40% image atau sekitar 280 px hilang, LaMa tetap paling stabil karena ditopang prior dari training data dan spectral branch global. Patch SSD kekurangan kandidat source patch yang utuh dan merambatkan kesalahan ke tengah, tetapi LPIPS-nya masih berpeluang mengalahkan Telea yang menyisakan area buram selebar hampir separuh frame. |
+| 40% | LaMa | Patch SSD | Telea | Saat 40% image atau sekitar 280 px hilang, LaMa tetap paling stabil karena ditopang prior dari training data dan spectral branch global. Kandidat source patch Patch SSD berkurang, dan jarak dari tepi ke tengah makin jauh sehingga kesalahan merambat lebih panjang, tetapi LPIPS-nya masih berpeluang mengalahkan Telea yang menyisakan area buram selebar hampir separuh frame. |
 
 ## 2. Kapan urutannya berubah
 
