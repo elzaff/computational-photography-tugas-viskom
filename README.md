@@ -2,7 +2,7 @@
 
 Repository tugas CPMK 4 (Computational Photography) mata kuliah EA234503 Visi Komputer, Institut Teknologi Sepuluh Nopember. Tiga metode inpainting dibandingkan pada foto yang dipotret sendiri, dengan square mask seluas 10%, 25%, dan 40% image.
 
-> Status: notebook sudah berjalan penuh dengan sample image. Foto pribadi, hipotesis, dan hasil eksperimen belum ada. LaMa dan LPIPS belum diuji dengan pretrained weights asli. Bagian bertanda `[isi]` dilengkapi setelah eksperimen.
+> Status: hipotesis sudah ditulis sebelum eksperimen. Sepuluh pasang foto dan frame NRP sudah dicocokkan dan disimpan lokal. Eksperimen memakai bobot asli LaMa dan LPIPS belum selesai.
 
 | Nama | Fazle Mawla Wahyuhanda |
 | --- | --- |
@@ -53,7 +53,7 @@ demo("image.jpg", "mask.png", methods=("patch_ssd",), patch_size=15)
 
 ## 3. Dataset
 
-Foto dipotret sendiri di `[isi lokasi]` memakai `[isi kamera]`. Tiap foto punya frame pendamping berisi NRP dan tanggal. Metadata EXIF dirangkum di `data/exif.csv`. Ketentuan dan file naming ada di [data/README.md](data/README.md).
+Sepuluh foto dipotret pada 14–15 Desember 2026 dengan Galaxy S24 FE. Tiap foto dipasangkan dengan satu frame pendamping. JPEG asli menyimpan GPS, jadi tidak ikut commit ini. Letakkan foto dan frame di `data/raw/`; notebook menghasilkan ringkasan EXIF tanpa koordinat di `data/exif.csv`. Nama berkas dan lokasi pusat mask mengikuti [data/README.md](data/README.md) dan [`data/photos.csv`](data/photos.csv).
 
 Pernyataan izin: `[isi salah satu: "Tidak ada orang lain yang dapat dikenali di foto", atau nama foto beserta pernyataan izin dari orang yang terlihat]`
 

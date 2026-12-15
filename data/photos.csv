@@ -1,11 +1,11 @@
 name,category,center_x,center_y,location,notes
-01_rumput,texture,0.5,0.5,,
-02_bata,texture,0.5,0.5,,
-03_kain,texture,0.5,0.5,,
-04_gedung,structure,0.5,0.5,,
-05_tangga,structure,0.5,0.5,,
-06_koridor,structure,0.5,0.5,,
-07_langit_atap,smooth,0.5,0.5,,
-08_dinding_pintu,smooth,0.5,0.5,,
-09_meja,mixed,0.5,0.5,,
-10_papan_tulisan,mixed,0.5,0.5,,
+01_rumput,texture,0.5,0.40,,Rumput; pusat di atas benda gelap
+02_bata,texture,0.5,0.5,,Paving berpola zigzag; nama lama dipertahankan untuk hipotesis
+03_kain,texture,0.5,0.5,,Kain bergambar dan bermotif
+04_gedung,structure,0.40,0.50,,Fasad gedung dan garis jendela
+05_tangga,structure,0.55,0.55,,Anak tangga dan pagar
+06_koridor,structure,0.45,0.55,,Garis lantai dan kolom koridor
+07_langit_atap,smooth,0.5,0.52,,Langit berawan dengan tepi pepohonan; nama lama dipertahankan
+08_dinding_pintu,smooth,0.40,0.55,,Dinding polos dan kusen pintu
+09_meja,mixed,0.5,0.5,,Meja dengan keyboard dan benda kecil
+10_papan_tulisan,mixed,0.5,0.56,,Tulisan Laboratorium Komputasi Cerdas dan Visi

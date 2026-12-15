@@ -4,6 +4,10 @@ weights/*
 *.pt
 *.pth
 
+# JPEG asli mengandung GPS; siapkan versi tanpa GPS sebelum membagikan data.
+data/raw/*
+!data/raw/.gitkeep
+
 # Output satuan bisa dibuat ulang dengan run_all.py
 results/outputs/
 results/demo/
