@@ -2,7 +2,7 @@
 
 Repository tugas CPMK 4 (Computational Photography) mata kuliah EA234503 Visi Komputer, Institut Teknologi Sepuluh Nopember. Tiga metode inpainting dibandingkan pada foto yang dipotret sendiri, dengan square mask seluas 10%, 25%, dan 40% image.
 
-> Status: [eksperimen utama Kaggle versi 2](https://www.kaggle.com/code/elzaff/cpmk-4-inpainting-experiment) selesai dengan bobot pretrained LaMa dan AlexNet LPIPS. Evaluasi mencakup 90 kombinasi foto, rasio mask, dan metode. Survei responden belum dilakukan.
+> Status: [eksperimen utama Kaggle versi 2](https://www.kaggle.com/code/elzaff/cpmk-4-inpainting-experiment) selesai dengan bobot pretrained LaMa dan AlexNet LPIPS. Evaluasi mencakup 90 kombinasi foto, rasio mask, dan metode. Survei visual memperoleh delapan respons lengkap.
 
 | Nama | Fazle Mawla Wahyuhanda |
 | --- | --- |
@@ -99,7 +99,15 @@ Pada paving (`02_bata`, mask 40%), Telea mengaburkan garis sambungan. LaMa mener
 
 ### Survei
 
-Sepuluh lembar A/B/C untuk mask 25% sudah dihasilkan. Belum ada suara yang dicatat. Survei menilai realisme visual; hasilnya tidak diturunkan dari PSNR, SSIM, atau LPIPS.
+Delapan responden menilai 10 foto dengan mask 25% (80 pilihan) dan empat kasus object removal opsional (32 pilihan). Posisi metode A/B/C diacak per foto. Rekap wajib dan tambahan dipisahkan.
+
+| Metode | Mask persegi 25% | Object removal |
+| --- | ---: | ---: |
+| LaMa | 58 (72,5%) | 26 (81,25%) |
+| Patch SSD | 21 (26,25%) | 6 (18,75%) |
+| Telea | 1 (1,25%) | 0 (0%) |
+
+Patch SSD dipilih pada kain dan tangga (masing-masing 7 dari 8) serta rumput (5 dari 8). Pada rumput, LPIPS mask justru lebih rendah untuk LaMa (0.4025 vs 0.4666). Pada uji tambahan, LaMa menang 8–0 untuk penghapusan tas; pada paving, LaMa dan Patch SSD seri 4–4. Angka ini mendeskripsikan pilihan delapan responden, bukan hasil uji signifikansi. [Suara anonim bagian wajib](data/survey/votes.csv).
 
 ### Ablation
 
@@ -112,7 +120,7 @@ Kedua ablation memakai mask 25% pada 10 foto yang sama.
 
 ### Hipotesis vs hasil
 
-Urutan rata-rata LPIPS mask pada semua rasio sesuai prediksi: LaMa, Patch SSD, lalu Telea. Prediksi per kategori tidak sepenuhnya cocok. Pada kategori tekstur, Telea unggul di PSNR mask (16.9724 dB), tetapi LaMa unggul di LPIPS mask (0.4719 vs 0.5196 untuk Patch SSD dan 0.9752 untuk Telea). LaMa juga memberi rata-rata LPIPS terendah pada kategori struktur, halus, dan campuran. Prediksi pemenang survei belum bisa diuji.
+Urutan rata-rata LPIPS mask pada semua rasio sesuai prediksi: LaMa, Patch SSD, lalu Telea. Prediksi per kategori tidak sepenuhnya cocok. Pada kategori tekstur, Telea unggul di PSNR mask (16.9724 dB), tetapi LaMa unggul di LPIPS mask (0.4719 vs 0.5196 untuk Patch SSD dan 0.9752 untuk Telea). LaMa juga memberi rata-rata LPIPS terendah pada kategori struktur, halus, dan campuran. LaMa juga paling banyak dipilih dalam survei wajib, tetapi Patch SSD unggul pada tiga foto.
 
 ## 6. Kasus gagal
 
