@@ -50,8 +50,8 @@ Diisi setelah eksperimen. Bagian 1 sampai 5 tidak diubah lagi setelah di-commit.
 
 | Hipotesis | Hasil (angka dari `results/`) | Benar atau salah | Mengapa |
 | --- | --- | --- | --- |
-| 1 | `[isi]` | `[isi]` | `[isi]` |
-| 2 | `[isi]` | `[isi]` | `[isi]` |
-| 3 | `[isi]` | `[isi]` | `[isi]` |
-| 4 | `[isi]` | `[isi]` | `[isi]` |
-| 5 | `[isi]` | `[isi]` | `[isi]` |
+| 1 | Rata-rata LPIPS mask: LaMa, Patch SSD, Telea pada ketiga rasio. | Sesuai | Urutan rata-rata tidak berlaku pada setiap foto. |
+| 2 | LaMa unggul secara rata-rata di LPIPS mask pada keempat kategori. | Sebagian sesuai | Prediksi struktur dan campuran cocok; prediksi kemenangan Patch SSD pada tekstur dan Telea pada area halus tidak cocok pada rata-rata LPIPS. |
+| 3 | LaMa unggul pada PSNR rata-rata per rasio dan survei wajib (58/80); Patch SSD 21/80, Telea 1/80. | Sebagian sesuai | Pada tekstur, rata-rata PSNR Telea lebih tinggi, tetapi LPIPS-nya lebih buruk. Pada rumput 25%, Patch SSD lebih sering dipilih meski LaMa memperoleh LPIPS lebih rendah. |
+| 4 | Patch 21 dan radius Telea 1 memberi LPIPS mask terendah pada ablation 25%. | Tidak sesuai untuk LPIPS | Prediksi awal memilih ukuran 9 dan radius 5; hasil bergantung pada metrik. |
+| 5 | Telea mengaburkan paving, Patch SSD memutus garis koridor, dan LaMa mengganti tulisan dengan bidang biru. | Sesuai secara visual | Zoom memperlihatkan hilangnya tekstur, sambungan struktur yang salah, dan tulisan yang tidak pulih. |
