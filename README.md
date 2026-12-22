@@ -9,7 +9,7 @@ Repository tugas CPMK 4 (Computational Photography) mata kuliah EA234503 Visi Ko
 | NRP | `5054241020` |
 | Kelas | RKA |
 | Notebook | [5054241020_ImageInpainting.ipynb](5054241020_ImageInpainting.ipynb) |
-| Video demo | `[isi link]` |
+| Video demo | [CPMK 4: Image Inpainting (YouTube)](https://youtu.be/McepSLjh5qY) |
 
 ## 1. Penugasan NRP
 
