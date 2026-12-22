@@ -2,7 +2,7 @@
 
 Repository tugas CPMK 4 (Computational Photography) mata kuliah EA234503 Visi Komputer, Institut Teknologi Sepuluh Nopember. Tiga metode inpainting dibandingkan pada foto yang dipotret sendiri, dengan square mask seluas 10%, 25%, dan 40% image.
 
-> Status: [eksperimen utama Kaggle versi 2](https://www.kaggle.com/code/elzaff/cpmk-4-inpainting-experiment) selesai dengan bobot pretrained LaMa dan AlexNet LPIPS. Evaluasi mencakup 90 kombinasi foto, rasio mask, dan metode. Survei visual memperoleh delapan respons lengkap.
+> Status: [eksperimen utama Kaggle versi 2](https://www.kaggle.com/code/elzaff/cpmk-4-inpainting-experiment) selesai dengan bobot pretrained LaMa dan AlexNet LPIPS. Evaluasi mencakup 90 kombinasi foto, rasio mask, dan metode. Survei visual memperoleh 18 respons lengkap per 22 Desember 2026.
 
 | Nama | Fazle Mawla Wahyuhanda |
 | --- | --- |
@@ -53,7 +53,7 @@ demo("image.jpg", "mask.png", methods=("patch_ssd",), patch_size=15)
 
 ## 3. Dataset
 
-Sepuluh foto dipotret pada 14–15 Desember 2026 dengan Galaxy S24 FE. Tiap foto dipasangkan dengan satu frame pendamping. JPEG asli menyimpan GPS, jadi tidak ikut commit ini. Letakkan foto dan frame di `data/raw/`; notebook menghasilkan ringkasan EXIF tanpa koordinat di `data/exif.csv`. Nama berkas dan lokasi pusat mask mengikuti [data/README.md](data/README.md) dan [`data/photos.csv`](data/photos.csv).
+Sepuluh foto dipotret pada 14–15 Desember 2026 dengan Galaxy S24 FE. Tiap foto dipasangkan dengan satu frame pendamping. JPEG asli menyimpan GPS, jadi tidak ikut commit ini. Letakkan foto dan frame di `data/raw/`; notebook menghasilkan ringkasan EXIF tanpa koordinat di `data/exif.csv`. Nama berkas mengikuti [`data/photos.csv`](data/photos.csv): misalnya `01_rumput.jpg` dan frame pendamping `01_rumput_nrp.jpg` dengan NRP dan tanggal. Kolom `center_x` dan `center_y` menentukan pusat mask pada skala 0–1; 0 berarti kiri atau atas.
 
 Pernyataan izin: `[isi salah satu: "Tidak ada orang lain yang dapat dikenali di foto", atau nama foto beserta pernyataan izin dari orang yang terlihat]`
 
@@ -99,15 +99,15 @@ Pada paving (`02_bata`, mask 40%), Telea mengaburkan garis sambungan. LaMa mener
 
 ### Survei
 
-Delapan responden menilai 10 foto dengan mask 25% (80 pilihan) dan empat kasus object removal opsional (32 pilihan). Posisi metode A/B/C diacak per foto. Rekap wajib dan tambahan dipisahkan.
+Sebanyak 18 responden menilai 10 foto dengan mask 25% (180 pilihan) dan empat kasus object removal opsional (72 pilihan). Posisi metode A/B/C diacak per foto. Rekap wajib dan tambahan dipisahkan.
 
 | Metode | Mask persegi 25% | Object removal |
 | --- | ---: | ---: |
-| LaMa | 58 (72,5%) | 26 (81,25%) |
-| Patch SSD | 21 (26,25%) | 6 (18,75%) |
-| Telea | 1 (1,25%) | 0 (0%) |
+| LaMa | 139 (77,2%) | 57 (79,2%) |
+| Patch SSD | 39 (21,7%) | 15 (20,8%) |
+| Telea | 2 (1,1%) | 0 (0%) |
 
-Patch SSD dipilih pada kain dan tangga (masing-masing 7 dari 8) serta rumput (5 dari 8). Pada rumput, LPIPS mask justru lebih rendah untuk LaMa (0.4025 vs 0.4666). Pada uji tambahan, LaMa menang 8–0 untuk penghapusan tas; pada paving, LaMa dan Patch SSD seri 4–4. Angka ini mendeskripsikan pilihan delapan responden, bukan hasil uji signifikansi. [Suara anonim bagian wajib](data/survey/votes.csv).
+Patch SSD dipilih pada kain dan tangga (masing-masing 12 dari 18) serta rumput (11 dari 18). Pada rumput, LPIPS mask justru lebih rendah untuk LaMa (0.4025 vs 0.4666). Pada uji tambahan, LaMa dipilih semua responden untuk penghapusan tas (18–0); untuk paving, LaMa unggul tipis atas Patch SSD (10–8). Angka ini mendeskripsikan pilihan responden, bukan hasil uji signifikansi. [Suara anonim bagian wajib](data/survey/votes.csv).
 
 ### Ablation
 
@@ -150,7 +150,6 @@ data/
   survey/votes.csv                 jawaban responden
 results/                           tabel dan figure dari notebook
 weights/                           pretrained weights, tidak di-commit
-docs/                              panduan live demo dan kerangka presentasi
 ```
 
 Dokumen proses: [HIPOTESIS.md](HIPOTESIS.md), [LOGBOOK.md](LOGBOOK.md), [AI_DECLARATION.md](AI_DECLARATION.md). Daftar referensi ada di akhir notebook.
